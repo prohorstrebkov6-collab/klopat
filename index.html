@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="description" content="Один день — один маленький клопат. Без спешки и чувства вины.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Клопат — маленькие дела большой жизни</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">к.</div>
+      <div><div class="eyebrow">МАЛЕНЬКИЕ ДЕЛА БОЛЬШОЙ ЖИЗНИ</div><div class="brand-name">клопат</div></div>
+      <button class="icon-button" id="themeQuick" aria-label="Сменить тему" title="Сменить тему">◐</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="todayScreen">
+        <div class="date-line" id="todayDate"></div>
+        <div class="intro">
+          <h1>Твой клопат<br>на сегодня.</h1>
+          <p>Ничего не нужно успевать. Просто маленькая идея на этот день.</p>
+        </div>
+
+        <article class="daily-card" id="dailyCard">
+          <div class="card-top"><span class="tiny-label">КЛОПАТ ДНЯ</span><span class="day-dot">✳</span></div>
+          <div class="task-number" id="taskNumber">№ 01</div>
+          <h2 id="taskText">Здесь появится твой клопат.</h2>
+          <div class="card-bottom">
+            <span id="taskMood">маленький повод заметить день</span>
+            <button class="heart-button" id="favoriteBtn" aria-label="Добавить в избранное">♡</button>
+          </div>
+          <div class="completed-stamp" id="completedStamp">СДЕЛАНО ✳</div>
+        </article>
+
+        <div class="actions">
+          <button class="primary-button" id="completeBtn">Я это сделал <span>↗</span></button>
+          <button class="secondary-button" id="replaceBtn">Другое задание ↻</button>
+        </div>
+
+        <section class="memory-panel">
+          <div class="section-heading"><div><span class="tiny-label">СЛЕД ЭТОГО ДНЯ</span><h3>Оставить на память</h3></div><span class="memory-spark">✧</span></div>
+          <label class="note-label" for="noteInput">Короткая заметка</label>
+          <textarea id="noteInput" maxlength="500" placeholder="Что запомнилось? Можно написать пару слов…"></textarea>
+          <div class="photo-row">
+            <label class="photo-button" for="photoInput">＋ Добавить фото</label>
+            <input id="photoInput" type="file" accept="image/*" capture="environment">
+            <span class="photo-hint" id="photoHint">Из камеры или галереи</span>
+          </div>
+          <div id="photoPreview" class="photo-preview"></div>
+        </section>
+        <p class="gentle-note">Можно сделать. Можно пропустить. Завтра будет новый.</p>
+      </section>
+
+      <section class="screen" id="historyScreen">
+        <div class="page-heading"><span class="tiny-label">ТВОИ МОМЕНТЫ</span><h1>История</h1><p>Не отчёт, а маленькая коллекция дней.</p></div>
+        <div class="segmented" role="tablist">
+          <button class="segment active" data-filter="all">Все дни</button>
+          <button class="segment" data-filter="favorites">Избранное</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="screen" id="settingsScreen">
+        <div class="page-heading"><span class="tiny-label">ТВОЁ ПРОСТРАНСТВО</span><h1>Настройки</h1><p>Пусть здесь будет так, как тебе нравится.</p></div>
+        <section class="settings-card">
+          <div class="setting-title"><span>Оформление</span><small>Тёплое или спокойное</small></div>
+          <div class="theme-options">
+            <button class="theme-choice selected" data-theme="light"><span class="theme-swatch warm"></span>Бумажная</button>
+            <button class="theme-choice" data-theme="dark"><span class="theme-swatch dark"></span>Графитовая</button>
+          </div>
+          <div class="setting-title color-title"><span>Акцентный цвет</span></div>
+          <div class="color-options">
+            <button class="color-dot selected" data-accent="sage" aria-label="Шалфейный"></button>
+            <button class="color-dot" data-accent="terracotta" aria-label="Терракотовый"></button>
+            <button class="color-dot" data-accent="lavender" aria-label="Лавандовый"></button>
+            <button class="color-dot" data-accent="sky" aria-label="Небесный"></button>
+          </div>
+        </section>
+        <section class="settings-card">
+          <div class="setting-title"><span>Мягкое напоминание</span><small>Уведомление о новом клопате</small></div>
+          <label class="switch-line"><span>Включить напоминание</span><input type="checkbox" id="reminderEnabled"><i></i></label>
+          <label class="time-line">Время <input type="time" id="reminderTime" value="09:00"></label>
+          <p class="fine-print">Важно: браузер не гарантирует ежедневное уведомление, если приложение закрыто. Напоминание срабатывает, пока приложение открыто. Для фоновых уведомлений нужен push-сервер.</p>
+          <button class="outline-button" id="testNotification">Проверить уведомление</button>
+        </section>
+        <section class="settings-card">
+          <div class="setting-title"><span>Твои данные</span><small>История и фотографии принадлежат тебе</small></div>
+          <div class="data-actions">
+            <button class="outline-button" id="exportBtn">Экспортировать копию</button>
+            <label class="outline-button import-label" for="importInput">Импортировать копию</label>
+            <input id="importInput" type="file" accept="application/json,.json">
+          </div>
+          <p class="fine-print">Фото хранятся локально на этом устройстве. Экспорт включает их в JSON-файл. Храни резервную копию в надёжном месте.</p>
+        </section>
+        <div class="about">клопат · версия 1.0<br>Маленькое — тоже настоящее.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-screen="todayScreen"><span>✳</span>Сегодня</button>
+      <button class="nav-item" data-screen="historyScreen"><span>▤</span>История</button>
+      <button class="nav-item" data-screen="settingsScreen"><span>⚙</span>Настройки</button>
+    </nav>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
